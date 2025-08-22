@@ -154,16 +154,60 @@ public class UnitDaoImpl implements UnitDao{
         return units;
     }
 
-    @Override
-    public void updateUnit(Unit unit) {
-        String sql = "update tww3_units set ? = ? where unit_code = ?";
+    @Override //done
+    public boolean updateUnit(Unit unitToUpdate) {
+        String sql = "UPDATE tww3_units SET faction_id = ?, unit_name = ?, type_id = ?, unit_size = ?, is_flying = ?, is_ranged = ?, entity_count = ?, hp_per_entity = ?, armour = ?, leadership = ?, melee_attack = ?, melee_defense = ?, speed = ?, weapon_strength_base = ?, weapon_strength_ap = ?, ranged_weapon_strength_base = ?, ranged_weapon_strength_ap = ?, charge_bonus = ? WHERE unit_code = ?";
+        int cnt = -1;
 
+        try(Connection conn = DbUtil.getConnection();
+            PreparedStatement pstmt = conn.prepareStatement(sql)){
+            //Here, I need to give the placeholders value, which should be coming from Main
+            pstmt.setString(1,unitToUpdate.getFaction_id());
+            pstmt.setString(2,unitToUpdate.getUnit_name());
+            pstmt.setString(3,unitToUpdate.getType_id());
+            pstmt.setString(4,unitToUpdate.getUnit_size());
+            pstmt.setInt(5,unitToUpdate.getIs_flying());
+            pstmt.setInt(6,unitToUpdate.getIs_ranged());
+            pstmt.setInt(7,unitToUpdate.getEntity_count());
+            pstmt.setInt(8,unitToUpdate.getHp_per_entity());
+            pstmt.setInt(9,unitToUpdate.getArmour());
+            pstmt.setInt(10,unitToUpdate.getLeadership());
+            pstmt.setInt(11,unitToUpdate.getMelee_attack());
+            pstmt.setInt(12,unitToUpdate.getMelee_defense());
+            pstmt.setInt(13,unitToUpdate.getSpeed());
+            pstmt.setInt(14,unitToUpdate.getWeapon_strength_base());
+            pstmt.setInt(15,unitToUpdate.getWeapon_strength_ap());
+            pstmt.setInt(16,unitToUpdate.getRanged_weapon_strength_base());
+            pstmt.setInt(17,unitToUpdate.getRanged_weapon_strength_ap());
+            pstmt.setInt(18,unitToUpdate.getCharge_bonus());
+            pstmt.setString(19,unitToUpdate.getUnit_code());
+
+            //now that we've replaced the placeholders, let's executeupdate
+
+            cnt = pstmt.executeUpdate();
+            conn.commit();
+
+        }catch(SQLException e){
+            e.printStackTrace();
+        }
+        return cnt > 0;
     }
 
-    @Override
-    public void deleteUnit(String unit_code) {
+    @Override //done!
+    public boolean deleteUnit(String unit_code) {
+        String sql = "delete from tww3_units where unit_code = ?";
+        int cnt = -1;
+        try(Connection conn = DbUtil.getConnection();
+            PreparedStatement pstmt = conn.prepareStatement(sql)){
 
+            pstmt.setString(1,unit_code);
+            cnt = pstmt.executeUpdate();
+            conn.commit();
 
+        }catch (SQLException e){
+            e.printStackTrace();
+        }
+        return cnt > 0;
     }
 
     @Override //done

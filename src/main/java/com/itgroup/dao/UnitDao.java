@@ -8,8 +8,8 @@ public interface UnitDao{
     Boolean addUnit(Unit unit);
     Unit getUnitByCode(String unit_code);
     List<Unit> getAllUnits();
-    void updateUnit(Unit unit);
-    void deleteUnit(String unit_code);
+    boolean updateUnit(Unit unit);
+    boolean deleteUnit(String unit_code);
     int getUnitCount();
 
 }

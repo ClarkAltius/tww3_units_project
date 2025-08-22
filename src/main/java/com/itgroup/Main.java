@@ -134,8 +134,7 @@ public class Main {
                 System.out.println("Update Unit Data");
                 System.out.println("________________");
                 System.out.println("Enter target Unit Code: ");
-                String targetCode = scanner.nextLine();
-                scanner.nextLine();
+                String targetCode = scanner.next();
                 //1. fetch unit info from the database. This is possible because I already wrote getUnitByCode
                 Unit unitToUpdate = dao.getUnitByCode(targetCode);
 
@@ -201,51 +200,69 @@ public class Main {
                         break;
                     case 11:
                         System.out.println("Enter New Melee Attack: ");
-                        int new = scanner.nextInt();
-                        unitToUpdate.set(new );
+                        int newMeleeAttack = scanner.nextInt();
+                        unitToUpdate.setMelee_attack(newMeleeAttack);
                         break;
                     case 12:
                         System.out.println("Enter New Melee Defense: ");
-                        int new = scanner.nextInt();
-                        unitToUpdate.set(new );
+                        int newMeleeDefense = scanner.nextInt();
+                        unitToUpdate.setMelee_defense(newMeleeDefense);
                         break;
                     case 13:
                         System.out.println("Enter New Speed: ");
-                        int new = scanner.nextInt();
-                        unitToUpdate.set(new );
+                        int newSpeed = scanner.nextInt();
+                        unitToUpdate.setSpeed(newSpeed);
                         break;
                     case 14:
                         System.out.println("Enter New Base Weapon Strength: ");
-                        int new = scanner.nextInt();
-                        unitToUpdate.set(new );
+                        int newWeaponStrengthB = scanner.nextInt();
+                        unitToUpdate.setWeapon_strength_base(newWeaponStrengthB);
                         break;
                     case 15:
-                        System.out.println("Enter New : ");
-                        int new = scanner.nextInt();
-                        unitToUpdate.set(new );
+                        System.out.println("Enter New Armour Piercing Weapon Strength: ");
+                        int newWeaponStrengthAP = scanner.nextInt();
+                        unitToUpdate.setWeapon_strength_ap(newWeaponStrengthAP);
                         break;
                     case 16:
-                        System.out.println("Enter New : ");
-                        int new = scanner.nextInt();
-                        unitToUpdate.set(new );
+                        System.out.println("Enter New Ranged Base Weapon Strength: ");
+                        int newRangedWeaponBase = scanner.nextInt();
+                        unitToUpdate.setRanged_weapon_strength_base(newRangedWeaponBase);
                         break;
                     case 17:
-                        System.out.println("Enter New : ");
-                        int new = scanner.nextInt();
-                        unitToUpdate.set(new );
+                        System.out.println("Enter New Ranged Armour Piercing Weapon Strength: ");
+                        int newRangedWeaponAP = scanner.nextInt();
+                        unitToUpdate.setRanged_weapon_strength_ap(newRangedWeaponAP);
                         break;
                     case 18:
-                        System.out.println("Enter New : ");
-                        int new = scanner.nextInt();
-                        unitToUpdate.set(new );
+                        System.out.println("Enter New Charge Bonus: ");
+                        int newChargeBonus = scanner.nextInt();
+                        unitToUpdate.setCharge_bonus(newChargeBonus);
+                        break;
+                    default:
+                        System.out.println("Invalid Choice");
                         break;
                 }
-
-
-
-
+                //3. Now let's UPDATE the database by passing the modified object
+                boolean success = dao.updateUnit(unitToUpdate);
+                if (success) {
+                    System.out.println("Unit updated successfully!");
+                } else {
+                    System.out.println("Error: Failed to update the unit.");
+                }
                 break;
             case 4:
+                scan = new Scanner(System.in);
+                System.out.println("Delete Unit from Data");
+                System.out.println("________________");
+                System.out.println("Enter target Unit Code: ");
+                String deleteCode = scan.next();
+                //1. fetch unit info from the database. This is possible because I already wrote getUnitByCode
+                boolean deletionSuccess = dao.deleteUnit(deleteCode);
+                if (deletionSuccess){
+                    System.out.println(deleteCode + " successfully deleted");
+                }else{
+                    System.out.println("Deletion Error");
+                }
                 break;
             case 5:
                 System.out.println("Total Units: " + dao.getUnitCount());
