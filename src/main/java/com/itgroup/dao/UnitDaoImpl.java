@@ -8,7 +8,6 @@ import java.util.List;
 import java.util.Scanner;
 
 public class UnitDaoImpl implements UnitDao{
-    private Scanner scan = null;
 
     @Override //done
     public Boolean addUnit(Unit newUnit) { //the newUnit is from Main

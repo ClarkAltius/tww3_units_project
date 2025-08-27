@@ -11,5 +11,4 @@ public interface UnitDao{
     boolean updateUnit(Unit unit);
     boolean deleteUnit(String unit_code);
     int getUnitCount();
-
 }

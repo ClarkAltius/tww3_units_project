@@ -266,6 +266,7 @@ public class Main {
                 break;
             case 5:
                 System.out.println("Total Units: " + dao.getUnitCount());
+                break;
             case 6:
                 System.out.println("Menu Closed");
                 break;
